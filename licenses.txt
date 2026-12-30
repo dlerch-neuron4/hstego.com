@@ -1,0 +1,38 @@
+HStego web — third-party components
+====================================
+
+The STC (syndrome-trellis codes) coder in wasm/stc.wasm is compiled from the
+sources of HStego, distributed under the MIT licence:
+
+MIT License
+
+Copyright (c) 2020 Daniel Lerch <dlerch@gmail.com>
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The STC implementation in HStego derives from the syndrome-trellis codes of
+T. Filler, J. Judas and J. Fridrich. It includes sse_mathfun.h, Copyright (C)
+2007 Julien Pommier, distributed under the zlib licence.
+
+wasm/jpeg.wasm uses libjpeg. This software is based in part on the work of
+the Independent JPEG Group.
+
+The WebAssembly modules are built with Emscripten, whose runtime is
+distributed under the MIT licence (Copyright (c) 2010-2014 Emscripten
+authors).
