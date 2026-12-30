@@ -1,0 +1,30 @@
+# HStego
+
+> Free web tool for steganography: it hides a text or a file in a PNG or JPEG image with a password, and extracts it again. It runs in the browser; images, messages and passwords are never uploaded to a server.
+
+HStego (https://github.com/daniellerch/hstego) is an open source steganography tool (MIT licence) by Daniel Lerch-Hostalot. This web version uses the same format as HStego 0.6.1 for Linux, Windows and macOS: images made in the browser can be extracted with the desktop version and vice versa.
+
+## What it does
+
+- Hide: choose a cover image, write a text or choose a file, and set a password. The result is an image that looks the same and can be downloaded.
+- Extract: choose an image with a hidden message and enter its password to read the text or download the file.
+- Free, no account needed. The work runs locally with JavaScript and WebAssembly.
+
+## How it works
+
+- The content is compressed and encrypted with AES-EAX; the key is derived from the password with scrypt.
+- Adaptive embedding: S-UNIWARD for uncompressed images and J-UNIWARD for JPEG give each pixel or DCT coefficient a cost, so changes go to textured areas, where they are hardest to detect.
+- Syndrome-trellis codes (STC) write the data with the smallest total cost, changing values by ±1 at positions chosen by the password.
+
+## Limits
+
+- Images: PNG (8-bit grey, RGB, RGBA or palette), binary PGM and JPEG (grey or colour), up to 12 megapixels in the browser. Larger images and TIFF need HStego for desktop.
+- Capacity: one bit for every 20 pixel values or non-zero JPEG coefficients (for example about 4.7 KB in a 512×512 colour PNG). The less is hidden, the harder it is to detect.
+- The result must be sent as a file. Services that recompress or resize images, such as most messaging apps and social networks, destroy the hidden message.
+- Steganography hides that a message exists; it does not make detection impossible. Steganalysis tools can detect large payloads.
+
+## Pages
+
+- [Tool](/): hide or extract a message.
+- [HStego on GitHub](https://github.com/daniellerch/hstego): source code and the desktop version.
+- [Author](https://daniellerch.me/): Daniel Lerch-Hostalot.
